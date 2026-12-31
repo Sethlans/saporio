@@ -134,3 +134,13 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+# SQLite runtime database files (WAL mode)
+*.db
+*.db-wal
+*.db-shm
+apps/api/data/*.db*
+
+# Build & tooling caches
+dist/
+.turbo/
