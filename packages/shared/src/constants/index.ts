@@ -13,6 +13,7 @@ export const DIETARY_TAGS = [
 ] as const;
 export const RESTRICTION_SEVERITIES = ['allergy_strict', 'intolerance', 'preference'] as const;
 export const MEASUREMENT_UNITS = ['g', 'kg', 'ml', 'l', 'piece', 'tsp', 'tbsp', 'cup'] as const;
+export type MeasurementUnit = (typeof MEASUREMENT_UNITS)[number];
 export const STORAGE_LOCATIONS = ['pantry', 'fridge', 'freezer', 'spice_rack'] as const;
 export const MEAL_SLOT_TYPES = [
   'breakfast',
