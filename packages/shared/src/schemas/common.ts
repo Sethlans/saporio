@@ -27,8 +27,8 @@ export type IdParam = z.infer<typeof IdParamSchema>;
  * Schema for pagination query parameters.
  */
 export const PaginationQuerySchema = z.object({
-  limit: z.number().min(1).max(100).default(50),
-  offset: z.number().min(0).default(0),
+  limit: z.coerce.number().int().min(1).max(100).default(50),
+  offset: z.coerce.number().int().min(0).default(0),
 });
 
 export type PaginationQuery = z.infer<typeof PaginationQuerySchema>;
