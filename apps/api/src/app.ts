@@ -2,6 +2,7 @@ import { fastify } from 'fastify';
 import cors from '@fastify/cors';
 import { serializerCompiler, validatorCompiler, ZodTypeProvider } from 'fastify-type-provider-zod';
 import { healthRoutes } from './modules/health/routes';
+import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3';
 
 /**
  * Domain error for business logic failures. Maps to the standard API error envelope.
@@ -17,11 +18,15 @@ export class AppError extends Error {
   }
 }
 
-export function buildApp(options: Record<string, unknown> = {}) {
-  const app = fastify(options).withTypeProvider<ZodTypeProvider>();
+export function buildApp({ db }: { db?: BetterSQLite3Database } = {}) {
+  const app = fastify().withTypeProvider<ZodTypeProvider>();
 
   app.setSerializerCompiler(serializerCompiler);
   app.setValidatorCompiler(validatorCompiler);
+
+  if (db) {
+    app.decorate('db', db);
+  }
 
   app.register(cors);
 
